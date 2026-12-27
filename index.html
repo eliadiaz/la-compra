@@ -6,6 +6,9 @@
 <title>Lista de la compra</title>
 <meta name="theme-color" content="#e4ddff">
 <meta name="mobile-web-app-capable" content="yes">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -277,6 +280,7 @@ mode='local';loaded=true;
 try{JSON.parse(localStorage.getItem(LS)||'[]').forEach(t=>t&&t.id&&items.set(t.id,t));freq=JSON.parse(localStorage.getItem(LSF)||'{}')||{}}catch{}
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch{}
 render();
+if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
 </script>
 </body>
